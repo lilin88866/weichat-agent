@@ -1,0 +1,5 @@
+{"id":"agent_basics","topic":"Agent 是怎么工作的","expected_keywords":["Agent","工具调用","上下文"],"source_url":"https://developers.openai.com/api/docs/guides/agents"}
+{"id":"rag_agent_pitfalls","topic":"RAG Agent 从 demo 到生产系统的坑","expected_keywords":["RAG","检索","评测"],"source_url":"https://langchain-ai.github.io/langgraph/"}
+{"id":"mcp_vs_api","topic":"MCP 和普通 API 工具调用区别","expected_keywords":["MCP","API","工具"],"source_url":"https://modelcontextprotocol.io/"}
+{"id":"coding_agent_cicd","topic":"代码 Agent 如何接入 CI/CD","expected_keywords":["CI/CD","测试","GitHub Actions"],"source_url":"https://docs.github.com/actions"}
+{"id":"prompt_regression","topic":"Prompt 改动怎么做回归测试","expected_keywords":["prompt","回归测试","eval"],"source_url":"https://docs.langchain.com/langsmith/cicd-pipeline-example"}

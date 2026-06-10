@@ -1,0 +1,130 @@
+[
+  {
+    "name": "OpenAI Blog",
+    "url": "https://openai.com/blog",
+    "category": "model_platform",
+    "topics": ["Codex", "Agents SDK", "coding agent", "software engineering", "agent workflow"],
+    "priority": 1,
+    "use_for": "跟踪 OpenAI 在 Codex、Agents SDK、代码 Agent 和工程化工具链上的产品更新。"
+  },
+  {
+    "name": "OpenAI Codex",
+    "url": "https://openai.com/codex/",
+    "category": "coding_agent",
+    "topics": ["Codex", "cloud coding agent", "code review", "multi-agent workflow", "AGENTS.md"],
+    "priority": 1,
+    "use_for": "寻找代码 Agent 从补全工具走向软件工程队友的选题。"
+  },
+  {
+    "name": "Anthropic News",
+    "url": "https://www.anthropic.com/news",
+    "category": "model_platform",
+    "topics": ["Claude Code", "agentic coding", "software engineering", "MCP", "agent safety"],
+    "priority": 1,
+    "use_for": "跟踪 Claude Code、Agent SDK、MCP 和企业级代码 Agent 落地实践。"
+  },
+  {
+    "name": "Claude Code",
+    "url": "https://www.anthropic.com/product/claude-code",
+    "category": "coding_agent",
+    "topics": ["Claude Code", "codebase understanding", "test execution", "permission control", "human review"],
+    "priority": 1,
+    "use_for": "提炼代码 Agent 如何读代码、改代码、跑测试和保留人工控制。"
+  },
+  {
+    "name": "LangChain Blog",
+    "url": "https://blog.langchain.com/",
+    "category": "agent_framework",
+    "topics": ["LangChain", "LangGraph", "LangSmith", "agent observability", "agent evaluation"],
+    "priority": 1,
+    "use_for": "寻找 Agent 工作流编排、trace、评测、监控和生产化案例。"
+  },
+  {
+    "name": "LangGraph Docs",
+    "url": "https://langchain-ai.github.io/langgraph/",
+    "category": "agent_framework",
+    "topics": ["LangGraph", "stateful agent", "multi-agent", "workflow orchestration"],
+    "priority": 2,
+    "use_for": "分析多步骤 Agent 和多 Agent 工作流如何工程化。"
+  },
+  {
+    "name": "LlamaIndex Blog",
+    "url": "https://www.llamaindex.ai/blog",
+    "category": "rag_agent",
+    "topics": ["RAG", "data agent", "knowledge agent", "retrieval", "agent workflow"],
+    "priority": 1,
+    "use_for": "寻找 RAG Agent、数据连接、知识库问答和企业检索落地选题。"
+  },
+  {
+    "name": "Cursor Blog",
+    "url": "https://cursor.com/blog",
+    "category": "coding_agent",
+    "topics": ["Cursor", "cloud agents", "long-running agents", "Composer", "agent harness"],
+    "priority": 1,
+    "use_for": "跟踪代码 Agent、长时间运行 Agent、云端并行 Agent 和开发者工作流变化。"
+  },
+  {
+    "name": "GitHub AI Blog",
+    "url": "https://github.blog/ai-and-ml/",
+    "category": "coding_agent",
+    "topics": ["GitHub Copilot", "code review", "pull request", "enterprise governance", "developer workflow"],
+    "priority": 1,
+    "use_for": "关注 Copilot、PR、代码审查、企业治理和软件生命周期集成。"
+  },
+  {
+    "name": "GitHub Trending Python",
+    "url": "https://github.com/trending/python",
+    "category": "open_source_signal",
+    "topics": ["open source agent", "AI developer tools", "automation", "Python"],
+    "priority": 2,
+    "use_for": "发现新出现的 Agent 开源项目和工程工具。"
+  },
+  {
+    "name": "GitHub Trending TypeScript",
+    "url": "https://github.com/trending/typescript",
+    "category": "open_source_signal",
+    "topics": ["web agent", "developer tools", "AI app", "TypeScript"],
+    "priority": 2,
+    "use_for": "发现 Web Agent、前端开发 Agent 和开发者工具方向。"
+  },
+  {
+    "name": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog",
+    "category": "model_and_dataset",
+    "topics": ["open models", "multimodal", "agents", "evaluation", "datasets"],
+    "priority": 2,
+    "use_for": "跟踪开源模型、多模态、评测和数据集趋势。"
+  },
+  {
+    "name": "Hugging Face Papers",
+    "url": "https://huggingface.co/papers",
+    "category": "research_signal",
+    "topics": ["agent research", "RAG", "multimodal", "code generation", "evaluation"],
+    "priority": 3,
+    "use_for": "筛选有开源实现或可复现价值的前沿论文。"
+  },
+  {
+    "name": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/",
+    "category": "agent_infrastructure",
+    "topics": ["MCP", "tool integration", "context provider", "agent infrastructure"],
+    "priority": 1,
+    "use_for": "跟踪 Agent 连接外部工具、文档、GitHub、Linear 等上下文系统的标准化方式。"
+  },
+  {
+    "name": "Pinecone Learn",
+    "url": "https://www.pinecone.io/learn/",
+    "category": "rag_agent",
+    "topics": ["vector search", "RAG", "retrieval", "embedding", "reranking"],
+    "priority": 2,
+    "use_for": "补充 RAG 检索、向量库、重排和评测相关选题。"
+  },
+  {
+    "name": "Milvus Blog",
+    "url": "https://milvus.io/blog",
+    "category": "rag_agent",
+    "topics": ["Milvus", "vector database", "RAG", "hybrid search", "retrieval"],
+    "priority": 2,
+    "use_for": "跟踪向量数据库、混合检索和企业 RAG 工程实践。"
+  }
+]

@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: your-registry/wechat-ai-article-agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+config:
+  APP_NAME: wechat-ai-article-agent
+  APP_ENV: helm
+  MONGODB_URI: mongodb://wechat-agent-mongodb:27017
+  MONGODB_DB_NAME: fastapi_demo
+  QWEN_BASE_URL: https://dashscope.aliyuncs.com/compatible-mode/v1
+  QWEN_MODEL: qwen-max
+  OPENAI_EMBEDDING_MODEL: text-embedding-3-small
+  CONTENT_FETCH_PROXY: ""
+  MODEL_DEBUG: "false"
+  MODEL_DEBUG_LOG_DIR: logs/model_debug
+  WECHAT_ACCOUNT_NAME: 李林3229
+
+secrets:
+  QWEN_API_KEY: replace-me
+  OPENAI_API_KEY: replace-me
+
+mongodb:
+  enabled: true
+  image: mongo:7
+  servicePort: 27017

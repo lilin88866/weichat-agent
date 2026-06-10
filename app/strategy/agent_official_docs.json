@@ -1,0 +1,360 @@
+[
+  {
+    "name": "OpenAI Agents SDK",
+    "provider": "OpenAI",
+    "url": "https://developers.openai.com/api/docs/guides/agents",
+    "related_urls": [
+      "https://openai.github.io/openai-agents-python/",
+      "https://openai.github.io/openai-agents-python/agents/",
+      "https://github.com/openai/openai-agents-python"
+    ],
+    "category": "agent_sdk",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "OpenAI Agents SDK",
+      "Responses API",
+      "tool use",
+      "handoffs",
+      "guardrails",
+      "MCP",
+      "observability",
+      "multi-agent workflow"
+    ],
+    "use_for": "优先参考 OpenAI 官方 Agent SDK、Responses API、工具调用、handoff、guardrails、MCP 集成和 tracing 规则。",
+    "why_frontier": "OpenAI 当前推荐用 Responses API 和 Agents SDK 构建 agentic applications，适合写工具调用、状态管理和多 Agent 编排文章。",
+    "demo_priority": true,
+    "notes": "新项目优先看 Responses API 和 Agents SDK；Assistants API 已不是新项目首选。"
+  },
+  {
+    "name": "OpenAI Responses API",
+    "provider": "OpenAI",
+    "url": "https://platform.openai.com/docs/api-reference/responses",
+    "related_urls": [
+      "https://openai.com/index/new-tools-for-building-agents/",
+      "https://developers.openai.com/api/docs/guides/agents"
+    ],
+    "category": "agent_api_primitive",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Responses API",
+      "built-in tools",
+      "web search",
+      "file search",
+      "computer use",
+      "tool calling",
+      "agent loop"
+    ],
+    "use_for": "解释 OpenAI agent 底层 API、内置工具、单次响应与多步工具调用如何组合。",
+    "why_frontier": "Responses API 是 OpenAI 新一代 agent/tool use 基础能力，适合做工程落地对比和代码 demo。",
+    "demo_priority": true,
+    "notes": "当应用自己管理编排、状态和工具执行时，可直接参考 Responses API。"
+  },
+  {
+    "name": "Claude Agent SDK",
+    "provider": "Anthropic",
+    "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+    "related_urls": [
+      "https://code.claude.com/docs/en/agent-sdk/mcp",
+      "https://www.anthropic.com/engineering/code-execution-with-mcp"
+    ],
+    "category": "agent_sdk",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Claude Agent SDK",
+      "built-in tools",
+      "file editing",
+      "command execution",
+      "MCP",
+      "context management",
+      "agent loop"
+    ],
+    "use_for": "参考 Claude Code 同源 Agent SDK 的工具执行、MCP、权限、上下文管理和代码 Agent 设计。",
+    "why_frontier": "Claude Agent SDK 把 Claude Code 的 agent loop、工具执行和 MCP 能力开放给 Python/TypeScript 程序。",
+    "demo_priority": true,
+    "notes": "适合写代码 Agent、文件操作 Agent、MCP 工具连接和本地自动化 Agent。"
+  },
+  {
+    "name": "Model Context Protocol Docs",
+    "provider": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "related_urls": [
+      "https://modelcontextprotocol.io/specification/latest",
+      "https://github.com/modelcontextprotocol/python-sdk",
+      "https://github.com/modelcontextprotocol/typescript-sdk",
+      "https://github.com/modelcontextprotocol/servers"
+    ],
+    "category": "agent_tool_protocol",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "MCP",
+      "tools",
+      "resources",
+      "prompts",
+      "stdio",
+      "HTTP transport",
+      "MCP server",
+      "MCP client"
+    ],
+    "use_for": "解释 Agent 如何标准化连接外部工具、数据源、资源和提示词模板。",
+    "why_frontier": "MCP 已成为 Agent 连接工具和上下文的主流开放协议，OpenAI、Anthropic、AWS 等生态都在接入。",
+    "demo_priority": true,
+    "notes": "写 MCP 文章时优先引用 modelcontextprotocol.io 和官方 SDK。"
+  },
+  {
+    "name": "LangGraph Docs",
+    "provider": "LangChain",
+    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "related_urls": [
+      "https://www.langchain.com/langgraph",
+      "https://langchain-ai.github.io/langgraph/"
+    ],
+    "category": "agent_orchestration",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "LangGraph",
+      "stateful agent",
+      "workflow orchestration",
+      "durable execution",
+      "checkpointing",
+      "human-in-the-loop",
+      "streaming",
+      "LangSmith"
+    ],
+    "use_for": "优先参考工作流型 Agent、状态机、持久化、人工审批、流式输出和生产部署。",
+    "why_frontier": "LangGraph 是当前生产化 Agent 编排的主流框架之一，强调 durable execution、state 和 human-in-the-loop。",
+    "demo_priority": true,
+    "notes": "适合讲从 demo 到生产系统时为什么需要状态、checkpoint、可观测性。"
+  },
+  {
+    "name": "LangChain Docs - Agents",
+    "provider": "LangChain",
+    "url": "https://docs.langchain.com/",
+    "related_urls": [
+      "https://python.langchain.com/docs/"
+    ],
+    "category": "agent_ecosystem",
+    "official": true,
+    "priority": 2,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "LangChain",
+      "agents",
+      "tools",
+      "retrieval",
+      "LangSmith",
+      "LangGraph integration"
+    ],
+    "use_for": "参考 LangChain 生态、工具调用、RAG 组件、LangSmith tracing 和与 LangGraph 的关系。",
+    "why_frontier": "LangChain 仍是 Agent/RAG 工程组件生态的重要入口，适合解释工具、retriever、model provider 组合。",
+    "demo_priority": true,
+    "notes": "复杂工作流优先看 LangGraph；组件和集成优先看 LangChain。"
+  },
+  {
+    "name": "LlamaIndex Python Framework",
+    "provider": "LlamaIndex",
+    "url": "https://developers.llamaindex.ai/python/framework/",
+    "related_urls": [
+      "https://developers.llamaindex.ai/python/framework/understanding/",
+      "https://developers.llamaindex.ai/python/examples/workflow/workflows_cookbook/"
+    ],
+    "category": "rag_agent_framework",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "LlamaIndex",
+      "RAG",
+      "agents over data",
+      "workflows",
+      "FunctionAgent",
+      "ReActAgent",
+      "AgentWorkflow",
+      "document processing"
+    ],
+    "use_for": "参考 RAG Agent、数据连接、索引、检索、AgentWorkflow 和文档处理型 Agent。",
+    "why_frontier": "LlamaIndex 正从 RAG 框架扩展到 agentic document workflows，适合讲数据 Agent 和知识库问答工程落地。",
+    "demo_priority": true,
+    "notes": "写企业知识库、文档处理、检索增强 Agent 时优先使用。"
+  },
+  {
+    "name": "Google Gemini Function Calling",
+    "provider": "Google",
+    "url": "https://ai.google.dev/gemini-api/docs/function-calling",
+    "related_urls": [
+      "https://ai.google.dev/gemini-api/docs/tools",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling"
+    ],
+    "category": "agent_tool_calling",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Gemini",
+      "function calling",
+      "tool use",
+      "built-in tools",
+      "parallel function calling",
+      "multi-tool use",
+      "structured JSON"
+    ],
+    "use_for": "参考 Gemini 工具调用、函数声明、内置工具、多工具调用和企业 Agent Platform 的工具使用模式。",
+    "why_frontier": "Gemini 官方工具调用文档覆盖 function calling、built-in tools 和多步工具执行，是构建 Gemini Agent 的核心入口。",
+    "demo_priority": true,
+    "notes": "注意区分 Function Calling 和 Structured Outputs：前者用于中间工具步骤，后者用于最终结构化输出。"
+  },
+  {
+    "name": "Microsoft Agent Framework",
+    "provider": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/agent-framework/",
+    "related_urls": [
+      "https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/",
+      "https://github.com/microsoft/agent-framework"
+    ],
+    "category": "enterprise_agent_framework",
+    "official": true,
+    "priority": 1,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Microsoft Agent Framework",
+      "AutoGen migration",
+      "Semantic Kernel",
+      "multi-agent orchestration",
+      "workflow",
+      "MCP",
+      "A2A"
+    ],
+    "use_for": "参考 Microsoft 新一代企业 Agent 框架、AutoGen 迁移、多 Agent 工作流和 .NET/Python Agent 开发。",
+    "why_frontier": "Microsoft 官方建议新项目转向 Agent Framework，AutoGen 进入维护模式，适合讲企业级 Agent 框架演进。",
+    "demo_priority": true,
+    "notes": "如果写 AutoGen，需要说明 AutoGen 维护状态和迁移到 Microsoft Agent Framework 的方向。"
+  },
+  {
+    "name": "Microsoft AutoGen",
+    "provider": "Microsoft",
+    "url": "https://microsoft.github.io/autogen/",
+    "related_urls": [
+      "https://github.com/microsoft/autogen",
+      "https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/"
+    ],
+    "category": "multi_agent_framework_legacy",
+    "official": true,
+    "priority": 3,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "AutoGen",
+      "multi-agent",
+      "AgentChat",
+      "GroupChat",
+      "research prototype",
+      "migration"
+    ],
+    "use_for": "参考历史多 Agent 编排思想、GroupChat、AgentChat，以及对比 Microsoft Agent Framework。",
+    "why_frontier": "AutoGen 是多 Agent 编排的重要早期框架，但当前新项目应优先关注 Microsoft Agent Framework。",
+    "demo_priority": false,
+    "notes": "AutoGen 当前更适合作为历史背景和迁移对比，不建议作为新项目主框架首选。"
+  },
+  {
+    "name": "CrewAI Docs",
+    "provider": "CrewAI",
+    "url": "https://docs.crewai.com/en/introduction",
+    "related_urls": [
+      "https://docs.crewai.com/en/concepts/agents",
+      "https://docs.crewai.com/en/concepts/tasks",
+      "https://docs.crewai.com/en/concepts/flows",
+      "https://github.com/crewAIInc/crewAI"
+    ],
+    "category": "multi_agent_framework",
+    "official": true,
+    "priority": 2,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "CrewAI",
+      "agents",
+      "tasks",
+      "crews",
+      "flows",
+      "tools",
+      "multi-agent collaboration"
+    ],
+    "use_for": "参考角色型 Agent、任务分配、Crew 协作、Flow 编排和多 Agent 内容生产场景。",
+    "why_frontier": "CrewAI 面向多 Agent 协作和生产工作流，适合解释 Crew、Agent、Task、Flow 的分工。",
+    "demo_priority": true,
+    "notes": "官方建议生产应用优先用 Flow 控制整体结构，再在 Flow 中调用 Crew。"
+  },
+  {
+    "name": "Amazon Bedrock AgentCore",
+    "provider": "AWS",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+    "related_urls": [
+      "https://aws.amazon.com/bedrock/agentcore/",
+      "https://github.com/awslabs/agentcore-samples"
+    ],
+    "category": "agent_platform",
+    "official": true,
+    "priority": 2,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Amazon Bedrock AgentCore",
+      "agent runtime",
+      "gateway",
+      "MCP-compatible tools",
+      "policy engine",
+      "observability",
+      "enterprise deployment"
+    ],
+    "use_for": "参考企业级 Agent 部署、安全、权限、Gateway、MCP 工具接入和生产运行平台。",
+    "why_frontier": "AgentCore 强调任意框架、任意模型、生产部署、安全治理和 MCP-compatible Gateway。",
+    "demo_priority": false,
+    "notes": "适合讲 Agent 从本地 demo 到云上生产平台时的安全和运维能力。"
+  },
+  {
+    "name": "Vercel AI SDK Agents",
+    "provider": "Vercel",
+    "url": "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent",
+    "related_urls": [
+      "https://ai-sdk.dev/docs/agents/loop-control",
+      "https://vercel.com/blog/ai-sdk-6",
+      "https://vercel.com/kb/guide/how-to-build-ai-agents-with-vercel-and-the-ai-sdk"
+    ],
+    "category": "frontend_fullstack_agent_sdk",
+    "official": true,
+    "priority": 2,
+    "search_language": "en",
+    "output_language": "zh-CN",
+    "topics": [
+      "Vercel AI SDK",
+      "ToolLoopAgent",
+      "tool calling",
+      "streaming UI",
+      "loop control",
+      "structured output",
+      "MCP"
+    ],
+    "use_for": "参考前端/全栈 Agent、流式 UI、工具调用循环、停止条件和 structured output。",
+    "why_frontier": "AI SDK 6 引入 Agent/ToolLoopAgent，适合讲前端产品中如何落地流式 Agent 体验。",
+    "demo_priority": true,
+    "notes": "适合 Next.js/Vercel 场景；Python 后端项目可作为 UI 和流式交互参考。"
+  }
+]

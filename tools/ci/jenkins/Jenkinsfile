@@ -1,0 +1,74 @@
+pipeline {
+  agent any
+
+  environment {
+    PYTHON_VERSION = '3.11'
+    IMAGE_NAME = 'fastapi-demo-agent:ci'
+  }
+
+  stages {
+    stage('Prepare Python') {
+      steps {
+        sh '''
+          python3 --version
+          python3 -m venv .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+        '''
+      }
+    }
+
+    stage('Compile') {
+      steps {
+        sh '''
+          . .venv/bin/activate
+          python -m compileall app scripts tests
+        '''
+      }
+    }
+
+    stage('Validate Strategy And Prompts') {
+      steps {
+        sh '''
+          . .venv/bin/activate
+          python scripts/validate_strategy_sources.py
+          python scripts/validate_prompts.py
+        '''
+      }
+    }
+
+    stage('Smoke Eval') {
+      steps {
+        sh '''
+          . .venv/bin/activate
+          python scripts/evaluate_article_agent.py
+        '''
+      }
+    }
+
+    stage('Unit Tests') {
+      steps {
+        sh '''
+          . .venv/bin/activate
+          python -m pytest
+        '''
+      }
+    }
+
+    stage('Docker Build') {
+      when {
+        expression { sh(script: 'command -v docker >/dev/null 2>&1', returnStatus: true) == 0 }
+      }
+      steps {
+        sh 'docker build -t ${IMAGE_NAME} .'
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'logs/model_debug/*.jsonl', allowEmptyArchive: true
+    }
+  }
+}

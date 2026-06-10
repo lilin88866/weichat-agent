@@ -1,0 +1,62 @@
+- hosts: all
+  tasks:
+    - name: Show Python version
+      command: python3 --version
+
+    - name: Create virtualenv
+      command: python3 -m venv .venv
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Install dependencies
+      shell: |
+        . .venv/bin/activate
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Compile Python modules
+      shell: |
+        . .venv/bin/activate
+        python -m compileall app scripts tests
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Validate strategy sources
+      shell: |
+        . .venv/bin/activate
+        python scripts/validate_strategy_sources.py
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Validate prompts
+      shell: |
+        . .venv/bin/activate
+        python scripts/validate_prompts.py
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Run smoke eval
+      shell: |
+        . .venv/bin/activate
+        python scripts/evaluate_article_agent.py
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Run pytest
+      shell: |
+        . .venv/bin/activate
+        python -m pytest
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Build Docker image when Docker is available
+      shell: |
+        if command -v docker >/dev/null 2>&1; then
+          docker build -t fastapi-demo-agent:ci .
+        else
+          echo "Docker is not available on this Zuul node; skipping image build."
+        fi
+      args:
+        chdir: "{{ zuul.project.src_dir }}"

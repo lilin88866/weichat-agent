@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      APP_ENV: docker-local
+      MODEL_DEBUG: "true"
+      MODEL_DEBUG_LOG_DIR: logs/model_debug
+    volumes:
+      - ./logs:/app/logs
+
+  mongodb:
+    ports:
+      - "27017:27017"

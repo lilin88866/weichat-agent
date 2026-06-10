@@ -1,0 +1,29 @@
+- hosts: all
+  tasks:
+    - name: Run Windows deterministic CI gate
+      win_shell: |
+        Set-ExecutionPolicy -Scope Process Bypass -Force
+        .\tools\ci\windows\run-local-ci.ps1
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Check kubectl client when available
+      win_shell: |
+        if (Get-Command kubectl -ErrorAction SilentlyContinue) {
+          kubectl version --client=true
+        } else {
+          Write-Host "kubectl is not available on this Zuul Windows node."
+        }
+      args:
+        chdir: "{{ zuul.project.src_dir }}"
+
+    - name: Render Helm chart when helm is available
+      win_shell: |
+        if (Get-Command helm -ErrorAction SilentlyContinue) {
+          helm version
+          helm template wechat-agent tools/helm/wechat-agent | Out-Null
+        } else {
+          Write-Host "helm is not available on this Zuul Windows node."
+        }
+      args:
+        chdir: "{{ zuul.project.src_dir }}"

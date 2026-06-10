@@ -1,0 +1,16 @@
+- job:
+    name: fastapi-demo-agent-ci
+    description: Deterministic CI gate for the FastAPI WeChat article agent.
+    nodeset:
+      nodes:
+        - name: controller
+          label: ubuntu-jammy
+    run: tools/ci/zuul/playbooks/ci.yaml
+
+- project:
+    check:
+      jobs:
+        - fastapi-demo-agent-ci
+    gate:
+      jobs:
+        - fastapi-demo-agent-ci

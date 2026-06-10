@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wechat-agent
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wechat-agent-config
+  namespace: wechat-agent
+data:
+  APP_NAME: wechat-ai-article-agent
+  APP_ENV: k8s
+  MONGODB_URI: mongodb://mongodb:27017
+  MONGODB_DB_NAME: fastapi_demo
+  QWEN_BASE_URL: https://dashscope.aliyuncs.com/compatible-mode/v1
+  QWEN_MODEL: qwen-max
+  OPENAI_EMBEDDING_MODEL: text-embedding-3-small
+  CONTENT_FETCH_PROXY: ""
+  MODEL_DEBUG: "false"
+  MODEL_DEBUG_LOG_DIR: logs/model_debug
+  WECHAT_ACCOUNT_NAME: 李林3229
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: wechat-agent-secrets
+  namespace: wechat-agent
+type: Opaque
+stringData:
+  QWEN_API_KEY: replace-me
+  OPENAI_API_KEY: replace-me
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wechat-agent-app
+  namespace: wechat-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wechat-agent-app
+  template:
+    metadata:
+      labels:
+        app: wechat-agent-app
+    spec:
+      containers:
+        - name: app
+          image: your-registry/wechat-ai-article-agent:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: wechat-agent-config
+            - secretRef:
+                name: wechat-agent-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wechat-agent-app
+  namespace: wechat-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: wechat-agent-app
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  namespace: wechat-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:7
+          ports:
+            - containerPort: 27017
+          volumeMounts:
+            - name: mongodb-data
+              mountPath: /data/db
+      volumes:
+        - name: mongodb-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: wechat-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017

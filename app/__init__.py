@@ -1,0 +1,1 @@
+"""FastAPI + MongoDB demo application."""

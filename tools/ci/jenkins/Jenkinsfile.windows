@@ -1,0 +1,51 @@
+pipeline {
+  agent {
+    label 'windows'
+  }
+
+  environment {
+    IMAGE_NAME = 'fastapi-demo-agent:ci'
+  }
+
+  stages {
+    stage('Run Deterministic CI Gate') {
+      steps {
+        powershell '''
+          Set-ExecutionPolicy -Scope Process Bypass -Force
+          .\\tools\\ci\\windows\\run-local-ci.ps1
+        '''
+      }
+    }
+
+    stage('Kubernetes Client Check') {
+      steps {
+        powershell '''
+          if (Get-Command kubectl -ErrorAction SilentlyContinue) {
+            kubectl version --client=true
+          } else {
+            Write-Host "kubectl is not available on this Jenkins agent."
+          }
+        '''
+      }
+    }
+
+    stage('Helm Client Check') {
+      steps {
+        powershell '''
+          if (Get-Command helm -ErrorAction SilentlyContinue) {
+            helm version
+            helm template wechat-agent tools/helm/wechat-agent | Out-Null
+          } else {
+            Write-Host "helm is not available on this Jenkins agent."
+          }
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'logs/model_debug/*.jsonl', allowEmptyArchive: true
+    }
+  }
+}

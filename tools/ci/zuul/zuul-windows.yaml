@@ -1,0 +1,16 @@
+- job:
+    name: fastapi-demo-agent-ci-windows
+    description: Windows deterministic CI gate for the FastAPI WeChat article agent.
+    nodeset:
+      nodes:
+        - name: controller
+          label: windows
+    run: tools/ci/zuul/playbooks/ci-windows.yaml
+
+- project:
+    check:
+      jobs:
+        - fastapi-demo-agent-ci-windows
+    gate:
+      jobs:
+        - fastapi-demo-agent-ci-windows
